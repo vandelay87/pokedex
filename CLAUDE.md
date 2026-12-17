@@ -2,11 +2,27 @@
 
 Frontend app for the Pokedex — a searchable Pokemon encyclopedia. Deployed as a page on akli.dev, linked from the Apps page in personal-website.
 
-## PRDs
+## Agent skills
 
-Before implementing any new feature, check `docs/prds/` for a relevant PRD. If one exists, read it fully and follow the spec. Do not add features beyond what the PRD describes.
+### Issue tracker
 
-To write a new PRD, copy `docs/prds/template.md` and fill it in.
+Issues and specs are tracked in this repo's GitHub Issues via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default triage vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Specs
+
+New specs go in `docs/specs/`. Before implementing any new feature, check `docs/specs/` for a relevant spec and `docs/adr/` for decisions that touch the area. If a spec exists, read it fully and follow it. Do not add features beyond what the spec describes.
+
+### Legacy PRDs
+
+`docs/prds/` holds specs written before the move to `docs/specs/`. They're no longer updated, but still record the rationale behind past features (the core frontend, design polish, OIDC deploy credentials, the subdomain migration). Read the relevant one before changing those areas.
 
 ## Stack
 
