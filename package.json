@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write . && eslint --fix .",
     "test": "vitest run",
     "test:watch": "vitest watch",
@@ -43,5 +44,8 @@
     "vite": "^7.3.1",
     "vitest": "^4.1.2"
   },
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24"
+  }
 }
