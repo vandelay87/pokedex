@@ -1,52 +1,55 @@
-import { fetchPokemonList } from '@api/pokemon'
-import type { PokemonSummary } from '@models/pokemon'
-import { useCallback, useEffect, useState } from 'react'
+import { fetchPokemonList } from "@api/pokemon";
+import type { PokemonSummary } from "@models/pokemon";
+import { useCallback, useEffect, useState } from "react";
 
 interface UsePokemonListResult {
-  pokemon: PokemonSummary[]
-  loading: boolean
-  error: string | null
-  retry: () => void
+  pokemon: PokemonSummary[];
+  loading: boolean;
+  error: string | null;
+  retry: () => void;
+}
+
+interface ListOutcome {
+  attempt: number;
+  pokemon: PokemonSummary[];
+  error: string | null;
 }
 
 export const usePokemonList = (): UsePokemonListResult => {
-  const [pokemon, setPokemon] = useState<PokemonSummary[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
+  const [attempt, setAttempt] = useState(0);
+  const [outcome, setOutcome] = useState<ListOutcome | null>(null);
+  const settled = outcome?.attempt === attempt ? outcome : null;
 
   useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    setError(null)
+    let cancelled = false;
 
-    const load = async () => {
+    const load = async (): Promise<ListOutcome> => {
       try {
-        const data = await fetchPokemonList()
-        if (!cancelled) {
-          setPokemon([...data.pokemon].sort((a, b) => a.id - b.id))
-          setLoading(false)
-        }
+        const data = await fetchPokemonList();
+        return { attempt, pokemon: [...data.pokemon].sort((a, b) => a.id - b.id), error: null };
       } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to fetch Pokemon list',
-          )
-          setLoading(false)
-        }
+        const error = err instanceof Error ? err.message : "Failed to fetch Pokemon list";
+        return { attempt, pokemon: [], error };
       }
-    }
+    };
 
-    load()
+    load().then((result) => {
+      if (!cancelled) setOutcome(result);
+    });
 
     return () => {
-      cancelled = true
-    }
-  }, [attempt])
+      cancelled = true;
+    };
+  }, [attempt]);
 
   const retry = useCallback(() => {
-    setAttempt((prev) => prev + 1)
-  }, [])
+    setAttempt((prev) => prev + 1);
+  }, []);
 
-  return { pokemon, loading, error, retry }
-}
+  return {
+    pokemon: outcome?.pokemon ?? [],
+    loading: settled === null,
+    error: settled?.error ?? null,
+    retry,
+  };
+};

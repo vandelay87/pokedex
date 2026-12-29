@@ -1,1 +1,1 @@
-export { PokemonDetail } from './PokemonDetail'
+export { PokemonDetail } from "./PokemonDetail";

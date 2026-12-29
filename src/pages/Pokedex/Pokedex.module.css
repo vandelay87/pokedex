@@ -69,7 +69,7 @@
 
 .listPanel::before,
 .listPanel::after {
-  content: '';
+  content: "";
   position: sticky;
   display: block;
   height: 24px;
@@ -99,13 +99,17 @@
   overflow-y: auto;
   transform: translateX(100%);
   visibility: hidden;
-  transition: transform 250ms ease, visibility 0s linear 250ms;
+  transition:
+    transform 250ms ease,
+    visibility 0s linear 250ms;
 }
 
 .detailPanelOpen {
   transform: translateX(0);
   visibility: visible;
-  transition: transform 250ms ease, visibility 0s linear 0s;
+  transition:
+    transform 250ms ease,
+    visibility 0s linear 0s;
 }
 
 .backButton {

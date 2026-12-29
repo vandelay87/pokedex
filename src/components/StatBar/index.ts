@@ -1,1 +1,1 @@
-export { StatBar } from './StatBar'
+export { StatBar } from "./StatBar";

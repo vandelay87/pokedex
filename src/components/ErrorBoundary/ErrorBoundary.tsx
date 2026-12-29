@@ -1,33 +1,36 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react'
-import styles from './ErrorBoundary.module.css'
+import { Component, type ErrorInfo, type ReactNode } from "react";
+
+import styles from "./ErrorBoundary.module.css";
 
 interface ErrorBoundaryProps {
-  children: ReactNode
-  resetKey?: string | number | null
+  children: ReactNode;
+  resetKey?: string | number | null;
 }
 
 interface ErrorBoundaryState {
-  error: Error | null
+  error: Error | null;
+  resetKey: ErrorBoundaryProps["resetKey"];
 }
 
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
-    super(props)
-    this.state = { error: null }
+    super(props);
+    this.state = { error: null, resetKey: props.resetKey };
   }
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { error }
+  static getDerivedStateFromProps(
+    props: ErrorBoundaryProps,
+    state: ErrorBoundaryState,
+  ): Partial<ErrorBoundaryState> | null {
+    return props.resetKey === state.resetKey ? null : { error: null, resetKey: props.resetKey };
+  }
+
+  static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
+    return { error };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    console.error('ErrorBoundary caught an error:', error, errorInfo)
-  }
-
-  componentDidUpdate(prevProps: ErrorBoundaryProps): void {
-    if (this.state.error && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ error: null })
-    }
+    console.error("ErrorBoundary caught an error:", error, errorInfo);
   }
 
   render(): ReactNode {
@@ -43,11 +46,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             Try again
           </button>
         </div>
-      )
+      );
     }
 
-    return this.props.children
+    return this.props.children;
   }
 }
 
-export { ErrorBoundary }
+export { ErrorBoundary };
