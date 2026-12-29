@@ -47,9 +47,8 @@ describe("usePokemonDetail", () => {
     });
     vi.stubGlobal("fetch", mockFetch);
 
-    const { result, rerender } = renderHook(({ id }) => usePokemonDetail(id), {
-      initialProps: { id: 1 as number | null },
-    });
+    const initialProps: { id: number | null } = { id: 1 };
+    const { result, rerender } = renderHook(({ id }) => usePokemonDetail(id), { initialProps });
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -91,9 +90,8 @@ describe("usePokemonDetail", () => {
       });
     vi.stubGlobal("fetch", mockFetch);
 
-    const { result, rerender } = renderHook(({ id }) => usePokemonDetail(id), {
-      initialProps: { id: 1 as number | null },
-    });
+    const initialProps: { id: number | null } = { id: 1 };
+    const { result, rerender } = renderHook(({ id }) => usePokemonDetail(id), { initialProps });
 
     await waitFor(() => {
       expect(result.current.error).toBe("Failed to fetch Pokemon detail: 500");

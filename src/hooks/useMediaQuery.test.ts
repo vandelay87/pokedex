@@ -2,8 +2,10 @@ import { renderHook, act } from "@testing-library/react";
 
 import { useMediaQuery } from "./useMediaQuery";
 
+type ChangeListener = (e: Pick<MediaQueryListEvent, "matches">) => void;
+
 describe("useMediaQuery", () => {
-  let listeners: Array<(e: MediaQueryListEvent) => void> = [];
+  let listeners: ChangeListener[] = [];
   let mockMatches = false;
 
   beforeEach(() => {
@@ -15,10 +17,10 @@ describe("useMediaQuery", () => {
       vi.fn((query: string) => ({
         matches: mockMatches,
         media: query,
-        addEventListener: (_: string, handler: (e: MediaQueryListEvent) => void) => {
+        addEventListener: (_: string, handler: ChangeListener) => {
           listeners.push(handler);
         },
-        removeEventListener: (_: string, handler: (e: MediaQueryListEvent) => void) => {
+        removeEventListener: (_: string, handler: ChangeListener) => {
           listeners = listeners.filter((l) => l !== handler);
         },
       })),
@@ -48,7 +50,7 @@ describe("useMediaQuery", () => {
 
     act(() => {
       for (const listener of listeners) {
-        listener({ matches: true } as MediaQueryListEvent);
+        listener({ matches: true });
       }
     });
 

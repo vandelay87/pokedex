@@ -22,7 +22,7 @@ export const usePokemonDetail = (id: number | null): UsePokemonDetailResult => {
   const isCached = detail !== null;
 
   useEffect(() => {
-    if (id === null || isCached) return;
+    if (id === null || isCached) return undefined;
 
     let cancelled = false;
 
@@ -39,7 +39,7 @@ export const usePokemonDetail = (id: number | null): UsePokemonDetailResult => {
       }
     };
 
-    load();
+    void load();
 
     return () => {
       cancelled = true;
