@@ -52,8 +52,8 @@ const mockFetch = (url: string) => {
 
 let mockIsDesktop = true
 
-vi.mock('@hooks', async () => {
-  const actual = await vi.importActual<typeof import('@hooks')>('@hooks')
+vi.mock(import('@hooks'), async (importOriginal) => {
+  const actual = await importOriginal()
   return {
     ...actual,
     useMediaQuery: () => mockIsDesktop,

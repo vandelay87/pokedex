@@ -30,6 +30,7 @@ New specs go in `docs/specs/`. Before implementing any new feature, check `docs/
 - Vite 7
 - CSS Modules
 - Vitest + Testing Library
+- Oxlint (`oxlint.config.ts`, extending the `base`, `react` and `vitest` layers of `@akli-dev/oxlint-config`, so shared rule changes go in that package) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
 - Package manager: pnpm (do not use npm or yarn)
 
 ## Conventions
@@ -38,7 +39,8 @@ New specs go in `docs/specs/`. Before implementing any new feature, check `docs/
 - Pages live in `src/pages/<Name>/<Name>.tsx` with a barrel `index.ts`
 - Each component/page has a co-located test file `<Name>.test.tsx`
 - Use path aliases: `@api/`, `@components/`, `@hooks/`, `@models/`, `@pages/`, `@utils/`
-- Use const arrow functions, not function declarations — enforced by ESLint (`func-style: expression`)
+- Use const arrow functions, not function declarations — enforced by Oxlint (`func-style: expression`)
+- Run `pnpm format` after changes: Oxfmt formats the code and sorts imports
 
 ## Workflow
 

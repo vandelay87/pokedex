@@ -9,30 +9,37 @@ interface UsePokemonListResult {
   retry: () => void
 }
 
+interface ListOutcome {
+  attempt: number
+  pokemon: PokemonSummary[]
+  error: string | null
+}
+
 export const usePokemonList = (): UsePokemonListResult => {
-  const [pokemon, setPokemon] = useState<PokemonSummary[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const [outcome, setOutcome] = useState<ListOutcome | null>(null)
+  const settled = outcome?.attempt === attempt ? outcome : null
 
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
-    setError(null)
 
     const load = async () => {
       try {
         const data = await fetchPokemonList()
         if (!cancelled) {
-          setPokemon([...data.pokemon].sort((a, b) => a.id - b.id))
-          setLoading(false)
+          setOutcome({
+            attempt,
+            pokemon: [...data.pokemon].sort((a, b) => a.id - b.id),
+            error: null,
+          })
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to fetch Pokemon list',
-          )
-          setLoading(false)
+          setOutcome({
+            attempt,
+            pokemon: [],
+            error: err instanceof Error ? err.message : 'Failed to fetch Pokemon list',
+          })
         }
       }
     }
@@ -48,5 +55,10 @@ export const usePokemonList = (): UsePokemonListResult => {
     setAttempt((prev) => prev + 1)
   }, [])
 
-  return { pokemon, loading, error, retry }
+  return {
+    pokemon: outcome?.pokemon ?? [],
+    loading: settled === null,
+    error: settled?.error ?? null,
+    retry,
+  }
 }

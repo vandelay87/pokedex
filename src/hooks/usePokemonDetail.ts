@@ -1,6 +1,6 @@
 import { fetchPokemonDetail } from '@api/pokemon'
 import type { PokemonDetail } from '@models/pokemon'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface UsePokemonDetailResult {
   detail: PokemonDetail | null
@@ -8,49 +8,33 @@ interface UsePokemonDetailResult {
   error: string | null
 }
 
-export const usePokemonDetail = (
-  id: number | null,
-): UsePokemonDetailResult => {
-  const [detail, setDetail] = useState<PokemonDetail | null>(null)
-  const [loading, setLoading] = useState(false)
+export const usePokemonDetail = (id: number | null): UsePokemonDetailResult => {
+  const [cache, setCache] = useState<Partial<Record<number, PokemonDetail>>>({})
   const [error, setError] = useState<string | null>(null)
-  const cache = useRef<Record<number, PokemonDetail>>({})
+  const [prevId, setPrevId] = useState(id)
+
+  if (id !== prevId) {
+    setPrevId(id)
+    setError(null)
+  }
+
+  const detail = id === null ? null : (cache[id] ?? null)
+  const isCached = detail !== null
 
   useEffect(() => {
-    if (id === null) {
-      setDetail(null)
-      setLoading(false)
-      setError(null)
-      return
-    }
-
-    if (cache.current[id]) {
-      setDetail(cache.current[id])
-      setLoading(false)
-      setError(null)
-      return
-    }
+    if (id === null || isCached) return
 
     let cancelled = false
-    setLoading(true)
-    setError(null)
 
     const load = async () => {
       try {
         const data = await fetchPokemonDetail(id)
         if (!cancelled) {
-          cache.current[id] = data
-          setDetail(data)
-          setLoading(false)
+          setCache((prev) => ({ ...prev, [id]: data }))
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : 'Failed to fetch Pokemon detail',
-          )
-          setLoading(false)
+          setError(err instanceof Error ? err.message : 'Failed to fetch Pokemon detail')
         }
       }
     }
@@ -60,7 +44,11 @@ export const usePokemonDetail = (
     return () => {
       cancelled = true
     }
-  }, [id])
+  }, [id, isCached])
 
-  return { detail, loading, error }
+  return {
+    detail,
+    loading: id !== null && !isCached && error === null,
+    error,
+  }
 }

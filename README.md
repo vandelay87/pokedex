@@ -36,8 +36,11 @@ pnpm dev
 | `pnpm test` | Run tests |
 | `pnpm test:watch` | Run tests in watch mode |
 | `pnpm test:coverage` | Run tests with coverage |
-| `pnpm lint` | Lint with ESLint |
-| `pnpm format` | Format with Prettier + ESLint |
+| `pnpm lint` | Lint with Oxlint, failing on warnings |
+| `pnpm lint:fix` | Lint with Oxlint and apply fixes |
+| `pnpm format` | Format with Oxfmt |
+| `pnpm check:format` | Check formatting with Oxfmt |
+| `pnpm typecheck` | Type-check with `tsc` |
 
 ## Architecture
 

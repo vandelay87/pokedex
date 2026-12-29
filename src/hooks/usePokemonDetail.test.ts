@@ -83,4 +83,37 @@ describe('usePokemonDetail', () => {
     expect(result.current.error).toBe('Failed to fetch Pokemon detail: 404')
     expect(result.current.detail).toBeNull()
   })
+
+  it('refetches a failed id when it is selected again', async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(mockDetail),
+      })
+    vi.stubGlobal('fetch', mockFetch)
+
+    const { result, rerender } = renderHook(
+      ({ id }) => usePokemonDetail(id),
+      { initialProps: { id: 1 as number | null } },
+    )
+
+    await waitFor(() => {
+      expect(result.current.error).toBe('Failed to fetch Pokemon detail: 500')
+    })
+
+    rerender({ id: null })
+    rerender({ id: 1 })
+
+    expect(result.current.loading).toBe(true)
+    expect(result.current.error).toBeNull()
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false)
+    })
+
+    expect(result.current.detail).toEqual(mockDetail)
+    expect(mockFetch).toHaveBeenCalledTimes(2)
+  })
 })
