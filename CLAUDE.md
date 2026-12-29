@@ -30,7 +30,7 @@ New specs go in `docs/specs/`. Before implementing any new feature, check `docs/
 - Vite 7
 - CSS Modules
 - Vitest + Testing Library
-- Oxlint (`oxlint.config.ts`, extending the `base`, `react` and `vitest` layers of `@akli-dev/oxlint-config`, so shared rule changes go in that package) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
+- Oxlint (`oxlint.config.ts`, extending the `base`, `typeAware`, `react` and `vitest` layers of `@akli-dev/oxlint-config`, so shared rule changes go in that package) + Oxfmt (`.oxfmtrc.json`, defaults plus `sortImports`). Scripts: `lint` (fails on warnings), `lint:fix`, `format`, `check:format`, `typecheck`. CI gates on `lint`, `check:format` and `typecheck` at zero errors and zero warnings.
 - Package manager: pnpm (do not use npm or yarn)
 
 ## Conventions
