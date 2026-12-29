@@ -23,28 +23,19 @@ export const usePokemonList = (): UsePokemonListResult => {
   useEffect(() => {
     let cancelled = false;
 
-    const load = async () => {
+    const load = async (): Promise<ListOutcome> => {
       try {
         const data = await fetchPokemonList();
-        if (!cancelled) {
-          setOutcome({
-            attempt,
-            pokemon: [...data.pokemon].sort((a, b) => a.id - b.id),
-            error: null,
-          });
-        }
+        return { attempt, pokemon: [...data.pokemon].sort((a, b) => a.id - b.id), error: null };
       } catch (err) {
-        if (!cancelled) {
-          setOutcome({
-            attempt,
-            pokemon: [],
-            error: err instanceof Error ? err.message : "Failed to fetch Pokemon list",
-          });
-        }
+        const error = err instanceof Error ? err.message : "Failed to fetch Pokemon list";
+        return { attempt, pokemon: [], error };
       }
     };
 
-    load();
+    load().then((result) => {
+      if (!cancelled) setOutcome(result);
+    });
 
     return () => {
       cancelled = true;
