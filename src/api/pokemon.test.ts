@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { z } from "zod/mini";
 
 import { mockBulbasaurDetail, mockListResponse } from "../test/fixtures/pokemon";
 import { fetchPokemonList, fetchPokemonDetail } from "./pokemon";
@@ -37,7 +36,7 @@ describe("fetchPokemonList", () => {
       }),
     );
 
-    await expect(fetchPokemonList()).rejects.toThrow(z.core.$ZodError);
+    await expect(fetchPokemonList()).rejects.toThrow(/"id"/);
   });
 });
 
@@ -72,6 +71,6 @@ describe("fetchPokemonDetail", () => {
       vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(withoutStats) }),
     );
 
-    await expect(fetchPokemonDetail(1)).rejects.toThrow(z.core.$ZodError);
+    await expect(fetchPokemonDetail(1)).rejects.toThrow(/"stats"/);
   });
 });
