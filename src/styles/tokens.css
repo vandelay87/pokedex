@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'Press Start 2P';
-  src: url('../assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+  font-family: "Press Start 2P";
+  src: url("../assets/fonts/PressStart2P-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,44 +8,44 @@
 
 :root {
   /* Base palette */
-  --color-bg: #F8F0E0;
-  --color-surface: #FFF8EC;
-  --color-surface-hover: #F0E8D0;
+  --color-bg: #f8f0e0;
+  --color-surface: #fff8ec;
+  --color-surface-hover: #f0e8d0;
   --color-border: #504040;
   --color-text: #383030;
   --color-text-secondary: #787070;
-  --color-accent: #E03030;
+  --color-accent: #e03030;
   --color-on-accent: #ffffff;
-  --color-stat-low: #C03028;
-  --color-stat-mid: #F8D030;
-  --color-stat-high: #78C850;
+  --color-stat-low: #c03028;
+  --color-stat-mid: #f8d030;
+  --color-stat-high: #78c850;
 
   /* Font */
-  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-  --font-body: 'Courier New', monospace;
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-body: "Courier New", monospace;
 
   /* Z-index scale */
   --z-overlay: 100;
 
   /* Type colours */
-  --type-normal: #A8A878;
-  --type-fire: #F08030;
-  --type-water: #6890F0;
-  --type-grass: #78C850;
-  --type-electric: #F8D030;
-  --type-psychic: #F85888;
-  --type-rock: #B8A038;
-  --type-dragon: #7038F8;
-  --type-steel: #B8B8D0;
-  --type-ice: #98D8D8;
-  --type-fighting: #C03028;
-  --type-poison: #A040A0;
-  --type-ground: #E0C068;
-  --type-flying: #A890F0;
-  --type-bug: #A8B820;
+  --type-normal: #a8a878;
+  --type-fire: #f08030;
+  --type-water: #6890f0;
+  --type-grass: #78c850;
+  --type-electric: #f8d030;
+  --type-psychic: #f85888;
+  --type-rock: #b8a038;
+  --type-dragon: #7038f8;
+  --type-steel: #b8b8d0;
+  --type-ice: #98d8d8;
+  --type-fighting: #c03028;
+  --type-poison: #a040a0;
+  --type-ground: #e0c068;
+  --type-flying: #a890f0;
+  --type-bug: #a8b820;
   --type-ghost: #705898;
   --type-dark: #705848;
-  --type-fairy: #EE99AC;
+  --type-fairy: #ee99ac;
 
   /*
    * Type text colours (precomputed for WCAG AA contrast >= 4.5:1)

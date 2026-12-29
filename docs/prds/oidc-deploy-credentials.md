@@ -15,9 +15,11 @@ Move Pokedex's deploy workflow off the shared static AWS key and shared S3 bucke
 ## Scope
 
 **In scope:**
+
 - `.github/workflows/deploy.yml`: swap the credentials step to OIDC, change the S3 sync target from `s3://<shared-bucket>/apps/pokedex` to the new dedicated bucket's root, update the CloudFront invalidation step if the distribution ID changes (it doesn't — same shared distribution, per the primary PRD)
 
 **Not in scope:**
+
 - Any change to the app's own code, `vite.config.ts`, or `base` path — this repo's build output doesn't change at all
 - The actual bucket/Role creation — that's `akli-infrastructure`'s CDK work (primary PRD); this PRD only covers pointing this repo's workflow at what that PRD creates
 - Subdomain migration (`pokedex.akli.dev`) — separate, future PRD

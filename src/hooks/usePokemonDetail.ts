@@ -1,54 +1,54 @@
-import { fetchPokemonDetail } from '@api/pokemon'
-import type { PokemonDetail } from '@models/pokemon'
-import { useEffect, useState } from 'react'
+import { fetchPokemonDetail } from "@api/pokemon";
+import type { PokemonDetail } from "@models/pokemon";
+import { useEffect, useState } from "react";
 
 interface UsePokemonDetailResult {
-  detail: PokemonDetail | null
-  loading: boolean
-  error: string | null
+  detail: PokemonDetail | null;
+  loading: boolean;
+  error: string | null;
 }
 
 export const usePokemonDetail = (id: number | null): UsePokemonDetailResult => {
-  const [cache, setCache] = useState<Partial<Record<number, PokemonDetail>>>({})
-  const [error, setError] = useState<string | null>(null)
-  const [prevId, setPrevId] = useState(id)
+  const [cache, setCache] = useState<Partial<Record<number, PokemonDetail>>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [prevId, setPrevId] = useState(id);
 
   if (id !== prevId) {
-    setPrevId(id)
-    setError(null)
+    setPrevId(id);
+    setError(null);
   }
 
-  const detail = id === null ? null : (cache[id] ?? null)
-  const isCached = detail !== null
+  const detail = id === null ? null : (cache[id] ?? null);
+  const isCached = detail !== null;
 
   useEffect(() => {
-    if (id === null || isCached) return
+    if (id === null || isCached) return;
 
-    let cancelled = false
+    let cancelled = false;
 
     const load = async () => {
       try {
-        const data = await fetchPokemonDetail(id)
+        const data = await fetchPokemonDetail(id);
         if (!cancelled) {
-          setCache((prev) => ({ ...prev, [id]: data }))
+          setCache((prev) => ({ ...prev, [id]: data }));
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Failed to fetch Pokemon detail')
+          setError(err instanceof Error ? err.message : "Failed to fetch Pokemon detail");
         }
       }
-    }
+    };
 
-    load()
+    load();
 
     return () => {
-      cancelled = true
-    }
-  }, [id, isCached])
+      cancelled = true;
+    };
+  }, [id, isCached]);
 
   return {
     detail,
     loading: id !== null && !isCached && error === null,
     error,
-  }
-}
+  };
+};

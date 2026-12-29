@@ -108,32 +108,32 @@ src/
 
 ```typescript
 interface PokemonSummary {
-  id: number
-  name: string
-  types: string[]
-  sprite: string
+  id: number;
+  name: string;
+  types: string[];
+  sprite: string;
 }
 
 interface PokemonDetail extends PokemonSummary {
-  height: number
-  weight: number
-  category: string
-  description: string
-  genderRate: number
+  height: number;
+  weight: number;
+  category: string;
+  description: string;
+  genderRate: number;
   stats: {
-    hp: number
-    attack: number
-    defense: number
-    specialAttack: number
-    specialDefense: number
-    speed: number
-  }
+    hp: number;
+    attack: number;
+    defense: number;
+    specialAttack: number;
+    specialDefense: number;
+    speed: number;
+  };
 }
 
 interface PokemonListResponse {
-  pokemon: PokemonSummary[]
-  count: number
-  nextToken: string | null  // included by the API for future pagination — frontend ignores this field
+  pokemon: PokemonSummary[];
+  count: number;
+  nextToken: string | null; // included by the API for future pagination — frontend ignores this field
 }
 ```
 

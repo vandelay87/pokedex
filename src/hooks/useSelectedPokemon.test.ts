@@ -1,80 +1,81 @@
-import { renderHook, act } from '@testing-library/react'
-import { createWrapper } from '../test/utils'
-import { useSelectedPokemon } from './useSelectedPokemon'
+import { renderHook, act } from "@testing-library/react";
 
-describe('useSelectedPokemon', () => {
-  it('returns null selectedId when no ?id= param is present', () => {
-    const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/'])
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+import { createWrapper } from "../test/utils";
+import { useSelectedPokemon } from "./useSelectedPokemon";
 
-  it('parses valid ?id= param', () => {
+describe("useSelectedPokemon", () => {
+  it("returns null selectedId when no ?id= param is present", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=25']),
-    })
-    expect(result.current.selectedId).toBe(25)
-  })
+      wrapper: createWrapper(["/"]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
 
-  it('returns null for non-numeric ?id= value', () => {
+  it("parses valid ?id= param", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=abc']),
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+      wrapper: createWrapper(["/?id=25"]),
+    });
+    expect(result.current.selectedId).toBe(25);
+  });
 
-  it('returns null for empty ?id= value', () => {
+  it("returns null for non-numeric ?id= value", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=']),
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+      wrapper: createWrapper(["/?id=abc"]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
 
-  it('returns null for out-of-range ?id= value (0)', () => {
+  it("returns null for empty ?id= value", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=0']),
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+      wrapper: createWrapper(["/?id="]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
 
-  it('returns null for out-of-range ?id= value (152)', () => {
+  it("returns null for out-of-range ?id= value (0)", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=152']),
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+      wrapper: createWrapper(["/?id=0"]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
 
-  it('returns null for floating point ?id= value', () => {
+  it("returns null for out-of-range ?id= value (152)", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=1.5']),
-    })
-    expect(result.current.selectedId).toBeNull()
-  })
+      wrapper: createWrapper(["/?id=152"]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
 
-  it('setSelectedId updates the selected id', () => {
+  it("returns null for floating point ?id= value", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/'])
-    })
+      wrapper: createWrapper(["/?id=1.5"]),
+    });
+    expect(result.current.selectedId).toBeNull();
+  });
+
+  it("setSelectedId updates the selected id", () => {
+    const { result } = renderHook(() => useSelectedPokemon(), {
+      wrapper: createWrapper(["/"]),
+    });
 
     act(() => {
-      result.current.setSelectedId(25)
-    })
+      result.current.setSelectedId(25);
+    });
 
-    expect(result.current.selectedId).toBe(25)
-  })
+    expect(result.current.selectedId).toBe(25);
+  });
 
-  it('setSelectedId(null) clears the selected id', () => {
+  it("setSelectedId(null) clears the selected id", () => {
     const { result } = renderHook(() => useSelectedPokemon(), {
-      wrapper: createWrapper(['/?id=25']),
-    })
+      wrapper: createWrapper(["/?id=25"]),
+    });
 
-    expect(result.current.selectedId).toBe(25)
+    expect(result.current.selectedId).toBe(25);
 
     act(() => {
-      result.current.setSelectedId(null)
-    })
+      result.current.setSelectedId(null);
+    });
 
-    expect(result.current.selectedId).toBeNull()
-  })
-})
+    expect(result.current.selectedId).toBeNull();
+  });
+});

@@ -1,20 +1,21 @@
-import { useCallback, type FC, type KeyboardEvent } from 'react'
-import styles from './SearchInput.module.css'
+import { useCallback, type FC, type KeyboardEvent } from "react";
+
+import styles from "./SearchInput.module.css";
 
 interface SearchInputProps {
-  value: string
-  onChange: (value: string) => void
+  value: string;
+  onChange: (value: string) => void;
 }
 
 export const SearchInput: FC<SearchInputProps> = ({ value, onChange }) => {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Escape') {
-        onChange('')
+      if (e.key === "Escape") {
+        onChange("");
       }
     },
     [onChange],
-  )
+  );
 
   return (
     <div className={styles.wrapper}>
@@ -32,11 +33,11 @@ export const SearchInput: FC<SearchInputProps> = ({ value, onChange }) => {
           type="button"
           className={styles.clearButton}
           aria-label="Clear search"
-          onClick={() => onChange('')}
+          onClick={() => onChange("")}
         >
           ×
         </button>
       )}
     </div>
-  )
-}
+  );
+};
