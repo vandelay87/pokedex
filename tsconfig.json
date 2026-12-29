@@ -9,15 +9,14 @@
     "jsxImportSource": "react",
     "strict": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@api/*": ["src/api/*"],
-      "@components/*": ["src/components/*"],
-      "@hooks": ["src/hooks/index.ts"],
-      "@hooks/*": ["src/hooks/*"],
-      "@pages/*": ["src/pages/*"],
-      "@models/*": ["src/types/*"],
-      "@utils/*": ["src/utils/*"]
+      "@api/*": ["./src/api/*"],
+      "@components/*": ["./src/components/*"],
+      "@hooks": ["./src/hooks/index.ts"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@models/*": ["./src/types/*"],
+      "@utils/*": ["./src/utils/*"]
     },
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "resolveJsonModule": true,
@@ -26,6 +25,6 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist", "coverage"]
 }

@@ -33,7 +33,7 @@ export const usePokemonList = (): UsePokemonListResult => {
       }
     };
 
-    load().then((result) => {
+    void load().then((result) => {
       if (!cancelled) setOutcome(result);
     });
 
