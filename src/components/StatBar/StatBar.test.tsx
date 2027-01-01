@@ -47,19 +47,19 @@ describe("StatBar", () => {
 
   it("applies red colour for low stat values", () => {
     const { container } = render(<StatBar label="HP" value={30} maxValue={255} />);
-    const fill = container.querySelector('[class*="fill"]');
-    expect(fill).toHaveStyle({ backgroundColor: "var(--color-stat-low)" });
+    const fill = container.querySelector<HTMLElement>('[class*="fill"]');
+    expect(fill?.style.backgroundColor).toBe("var(--color-stat-low)");
   });
 
   it("applies yellow colour for medium stat values", () => {
     const { container } = render(<StatBar label="HP" value={100} maxValue={255} />);
-    const fill = container.querySelector('[class*="fill"]');
-    expect(fill).toHaveStyle({ backgroundColor: "var(--color-stat-mid)" });
+    const fill = container.querySelector<HTMLElement>('[class*="fill"]');
+    expect(fill?.style.backgroundColor).toBe("var(--color-stat-mid)");
   });
 
   it("applies green colour for high stat values", () => {
     const { container } = render(<StatBar label="HP" value={200} maxValue={255} />);
-    const fill = container.querySelector('[class*="fill"]');
-    expect(fill).toHaveStyle({ backgroundColor: "var(--color-stat-high)" });
+    const fill = container.querySelector<HTMLElement>('[class*="fill"]');
+    expect(fill?.style.backgroundColor).toBe("var(--color-stat-high)");
   });
 });
